@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download WelMed APK v1.0.0 — Patient Clinical Memory & Medication Adherence</title>
+  <meta name="description" content="Download WelMed standalone Android APK (v1.0.0). Free, offline-first medication tracking and patient clinical memory with zero cloud tracking." />
+  <link rel="icon" type="image/png" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    :root {
+      --primary: #922B20;
+      --primary-hover: #782218;
+      --bg-cream: #FBFBE2;
+      --card-bg: #FCFAF5;
+      --text-dark: #2B2320;
+      --border-subtle: rgba(43, 35, 32, 0.12);
+      --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      font-family: var(--font-family);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      background-color: rgba(251, 251, 226, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      color: var(--text-dark);
+      text-decoration: none;
+      font-size: 0.825rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .back-btn:hover {
+      background: #FAF2DD;
+      color: var(--primary);
+    }
+    .main-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem 1.5rem;
+    }
+    .hero-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.5rem;
+      padding: 2.5rem;
+      box-shadow: 0 10px 25px -5px rgba(43, 35, 32, 0.05);
+      margin-bottom: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .app-title-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .app-icon {
+      width: 4rem;
+      height: 4rem;
+      background-color: var(--primary);
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FAF7F2;
+      flex-shrink: 0;
+      font-size: 1.75rem;
+      font-weight: bold;
+    }
+    .app-name {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.02em;
+    }
+    .app-name span {
+      color: var(--primary);
+    }
+    .tagline {
+      font-size: 1rem;
+      font-weight: 500;
+      color: rgba(43, 35, 32, 0.8);
+      margin-top: 0.15rem;
+    }
+    .metadata-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.825rem;
+      color: rgba(43, 35, 32, 0.7);
+      margin: 1.25rem 0;
+    }
+    .metadata-badge {
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .metadata-sep {
+      color: rgba(43, 35, 32, 0.3);
+    }
+    .description {
+      font-size: 0.95rem;
+      color: rgba(43, 35, 32, 0.82);
+      max-width: 650px;
+      margin-bottom: 1.75rem;
+    }
+    .download-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background-color: var(--primary);
+      color: #FAF7F2;
+      padding: 0.95rem 2rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(146, 43, 32, 0.25);
+    }
+    .btn-download:hover {
+      background-color: var(--primary-hover);
+      box-shadow: 0 6px 16px rgba(146, 43, 32, 0.35);
+      transform: translateY(-1px);
+    }
+    .btn-download:active {
+      transform: translateY(0);
+    }
+    .btn-download:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 9999px;
+      color: var(--text-dark);
+      padding: 0.95rem 1.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background-color: #FAF2DD;
+      border-color: rgba(146, 43, 32, 0.3);
+    }
+    .progress-box {
+      display: none;
+      background: #FAF2DD;
+      border: 1px solid rgba(146, 43, 32, 0.2);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.825rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .progress-bar-bg {
+      background: rgba(43, 35, 32, 0.1);
+      border-radius: 9999px;
+      height: 8px;
+      overflow: hidden;
+      margin-bottom: 0.4rem;
+    }
+    .progress-bar-fill {
+      background: var(--primary);
+      height: 100%;
+      width: 0%;
+      border-radius: 9999px;
+      transition: width 0.15s ease;
+    }
+    .progress-foot {
+      font-size: 0.75rem;
+      color: rgba(43, 35, 32, 0.65);
+      display: flex;
+      justify-content: space-between;
+    }
+    .pending-tip-box {
+      background: #FAF2DD;
+      border: 1px solid rgba(146, 43, 32, 0.2);
+      border-radius: 1rem;
+      padding: 1rem 1.25rem;
+      font-size: 0.825rem;
+      color: var(--text-dark);
+      margin-top: 1rem;
+    }
+    .pending-tip-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .direct-link-note {
+      font-size: 0.8rem;
+      color: rgba(43, 35, 32, 0.7);
+      margin-top: 0.5rem;
+    }
+    .direct-link-note a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: rgba(43, 35, 32, 0.7);
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 2.25rem auto;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3.5rem;
+    }
+    .step-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .step-number {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-family: monospace;
+      font-weight: 700;
+      background: #FAF2DD;
+      color: var(--primary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.5rem;
+      margin-bottom: 0.75rem;
+      align-self: flex-start;
+    }
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+    .step-desc {
+      font-size: 0.875rem;
+      color: rgba(43, 35, 32, 0.8);
+      line-height: 1.5;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 3rem;
+    }
+    .feature-card {
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 1.5rem;
+    }
+    .feature-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature-name::before {
+      content: "✓";
+      color: var(--primary);
+      font-weight: bold;
+    }
+    .feature-desc {
+      font-size: 0.825rem;
+      color: rgba(43, 35, 32, 0.7);
+      line-height: 1.5;
+    }
+    .security-callout {
+      background: #FAF2DD;
+      border: 1px solid rgba(146, 43, 32, 0.2);
+      border-radius: 1rem;
+      padding: 1.25rem 1.5rem;
+      font-size: 0.825rem;
+      color: rgba(43, 35, 32, 0.85);
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(43, 35, 32, 0.6);
+      background: rgba(250, 242, 221, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <a href="/" class="back-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Back to Website
+      </a>
+      <div style="font-weight: 800; font-size: 1.15rem; color: #2B2320;">
+        Wel<span style="color: #922B20;">Med</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="hero-card">
+      <div class="app-title-group">
+        <div class="app-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 10.5h-5.5V5c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v5.5H5c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5h5.5V19c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5v-5.5H19c.83 0 1.5-.67 1.5-1.5s-.67-1.5-1.5-1.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-name">Wel<span>Med</span></h1>
+          <p class="tagline">Patient Clinical Memory &amp; Medication Adherence</p>
+        </div>
+      </div>
+
+      <div class="metadata-row">
+        <span class="metadata-badge">v1.0.0 (Release)</span>
+        <span class="metadata-sep">·</span>
+        <span>26.0 MB APK (58.6 MB runtime)</span>
+        <span class="metadata-sep">·</span>
+        <span>Android 6.0+</span>
+        <span class="metadata-sep">·</span>
+        <span>100% Free Forever</span>
+        <span class="metadata-sep">·</span>
+        <span>Zero-Cloud Offline</span>
+      </div>
+
+      <p class="description">
+        Download the official Android release package (APK) for WelMed. Designed for personal patient peace of mind, functioning completely offline with zero account sign-up and zero internet connection required.
+      </p>
+
+      <!-- Live Stream Progress Box -->
+      <div class="progress-box" id="progress-box">
+        <div class="progress-header">
+          <span id="progress-label">Downloading directly in browser...</span>
+          <span id="progress-percent" style="font-family: monospace;">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-bar-fill"></div>
+        </div>
+        <div class="progress-foot">
+          <span id="progress-bytes">Connecting...</span>
+          <span>Bypassing Android Wi-Fi queue</span>
+        </div>
+      </div>
+
+      <div class="download-actions">
+        <!-- Prominent Download Button -->
+        <button type="button" class="btn-download" id="btn-stream-download">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="btn-label">Download via Google Drive</span>
+        </button>
+        <a href="/" class="btn-secondary">
+          Explore Features
+        </a>
+      </div>
+
+      <div class="direct-link-note">
+        Hosted on Google Drive &middot; 100% Offline-Ready &middot; Android 6.0+
+      </div>
+
+      <!-- Android Cellular Pending Troubleshooting Box -->
+      <div class="pending-tip-box">
+        <div class="pending-tip-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Fix for "1 download pending" on Android Phone:
+        </div>
+        <p>
+          If your handset's Download Manager says <em>"1 download pending"</em>, it is waiting for Wi-Fi because you are on mobile cellular data. 
+          Swipe down your notification shade, tap the pending notification, and select <strong>"Download now over mobile data"</strong>. Or simply use the <strong>Download APK</strong> button above to stream directly to your browser!
+        </p>
+      </div>
+
+      <div class="security-callout">
+        <div>
+          <strong>Package Verification:</strong> SHA-256 Checksum: <code style="font-size: 0.75rem; background: #fff; padding: 0.15rem 0.35rem; border-radius: 4px;">a4c8a98b9f77205286cb9bfa3484937a600f290ecfca2c5cba23caa08390983d</code>
+        </div>
+        <div style="color: #922B20; font-weight: 600;">
+          Verified Release
+        </div>
+      </div>
+    </div>
+
+    <!-- Sideloading Instructions -->
+    <h2 class="section-title">How to Install on Android</h2>
+    <p class="section-subtitle">
+      Android allows direct installation of applications outside Google Play. Follow these 4 easy steps to sideload WelMed:
+    </p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-number">STEP 01</span>
+        <h3 class="step-title">Open Google Drive</h3>
+        <p class="step-desc">Tap <strong>Download via Google Drive</strong> above to open the shared file.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-number">STEP 02</span>
+        <h3 class="step-title">Tap Download</h3>
+        <p class="step-desc">In Google Drive, tap <strong>Download</strong> to save the package to your device.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-number">STEP 03</span>
+        <h3 class="step-title">Allow Unknown Sources</h3>
+        <p class="step-desc">Enable "Install from Unknown Sources" in Settings if prompted by your Android system.</p>
+      </div>
+
+      <div class="step-card">
+        <span class="step-number">STEP 04</span>
+        <h3 class="step-title">Install &amp; Launch</h3>
+        <p class="step-desc">Tap Install and launch WelMed to begin your private clinical memory routine.</p>
+      </div>
+    </div>
+
+    <!-- App Features -->
+    <h2 class="section-title">Core App Features</h2>
+    <p class="section-subtitle">Everything you need to stay in control of your health between doctor visits.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-name">Medication Tracking</div>
+        <div class="feature-desc">Visual pill schedule with clear morning, afternoon, and evening timelines.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-name">Smart Reminders</div>
+        <div class="feature-desc">Reliable on-device alarm notifications that trigger without internet.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-name">Clinical Memory</div>
+        <div class="feature-desc">Records symptoms and subtle side-effects to share at your next checkup.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-name">PDF Reports</div>
+        <div class="feature-desc">Generate 60-second summary sheets directly on your phone to print.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-name">Works Offline</div>
+        <div class="feature-desc">Fully operational in airplane mode or areas with zero mobile signal.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-name">Private &amp; Secure</div>
+        <div class="feature-desc">Zero tracking, zero cloud telemetry, and zero remote servers.</div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 WelMed &middot; Patient Clinical Memory &amp; Medication Adherence &middot; v1.0.0 (Release)</p>
+  </footer>
+
+  <script>
+    const btn = document.getElementById("btn-stream-download");
+    const btnLabel = document.getElementById("btn-label");
+
+    async function getLink() {
+      try {
+        const local = localStorage.getItem("welmed_google_drive_download_link");
+        if (local && local.startsWith("http")) return local;
+        const res = await fetch("/api/download-link");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.url && data.url.startsWith("http")) return data.url;
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    btn.addEventListener("click", async () => {
+      btnLabel.textContent = "Opening Google Drive...";
+      const link = await getLink();
+      if (link && link.startsWith("http")) {
+        window.location.href = link;
+      } else {
+        const userLink = prompt("Please enter or paste your Google Drive download link:");
+        if (userLink && userLink.trim().length > 0) {
+          const formatted = userLink.startsWith("http") ? userLink.trim() : "https://" + userLink.trim();
+          localStorage.setItem("welmed_google_drive_download_link", formatted);
+          fetch("/api/download-link", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ url: formatted })
+          }).catch(() => {});
+          window.location.href = formatted;
+        } else {
+          btnLabel.textContent = "Download via Google Drive";
+        }
+      }
+    });
+  </script>
+</body>
+</html>

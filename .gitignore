@@ -1,0 +1,12 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.welmed_data_store.json
+*.data_store.json
+.crypto_secrets.json
+*.sqlite

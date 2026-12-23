@@ -1,0 +1,6 @@
+{
+  "name": "WelMed — The Patient's Clinical Memory",
+  "description": "WelMed is a calm, free, offline-first companion that remembers medicines and symptoms between doctor visits so patients and caregivers don't have to.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

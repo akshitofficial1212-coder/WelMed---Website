@@ -1,0 +1,55 @@
+# robots.txt for WelMed (https://welmed.app)
+# Fully accessible and permissive for search engines (Google, Bing) and AI crawlers (Gemini, Google-Extended, Perplexity, GPTBot, ClaudeBot)
+
+User-agent: *
+Allow: /
+Disallow: /.git/
+Disallow: /node_modules/
+
+# Google Search & Google AI Systems
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Bing Search
+User-agent: Bingbot
+Allow: /
+
+# OpenAI & ChatGPT
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Anthropic Claude
+User-agent: ClaudeBot
+Allow: /
+
+# Perplexity AI
+User-agent: PerplexityBot
+Allow: /
+
+# Apple Intelligence
+User-agent: Applebot-Extended
+Allow: /
+
+# ByteDance
+User-agent: Bytespider
+Allow: /
+
+# Amazon & Meta AI
+User-agent: Amazonbot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+# Sitemaps
+Sitemap: https://welmed.app/sitemap.xml
+Sitemap: https://welmed.app/llms.txt

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Security & Anti-Malicious Defense Meta Headers -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-XSS-Protection" content="1; mode=block" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" />
+
+    <!-- AI Studio dev environment: Suppress benign Vite HMR WebSocket proxy disconnect warnings -->
+    <script>
+      (function() {
+        if (typeof window !== 'undefined') {
+          const origConsoleError = console.error;
+          console.error = function(...args) {
+            const firstArg = args[0];
+            const msg = (typeof firstArg === 'string') ? firstArg : (firstArg && firstArg.message ? String(firstArg.message) : '');
+            if (msg.includes('WebSocket closed without opened') || msg.includes('server connection lost. polling for restart')) {
+              return;
+            }
+            origConsoleError.apply(console, args);
+          };
+          window.addEventListener('unhandledrejection', function(event) {
+            const reason = event.reason;
+            const msg = typeof reason === 'string' ? reason : (reason && reason.message ? String(reason.message) : '');
+            if (msg.includes('WebSocket closed without opened')) {
+              event.preventDefault();
+            }
+          });
+        }
+      })();
+    </script>
+
+
+    <!-- Performance & Core Web Vitals Preconnects -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>WelMed — The Patient's Clinical Memory</title>
+    <meta name="title" content="WelMed — The Patient's Clinical Memory" />
+    <meta name="description" content="WelMed (pronounced 'Well-Med') is a free, 100% offline-first companion that remembers medicines, symptoms, and health routines between doctor visits so patients and caregivers don't have to." />
+    <meta name="keywords" content="WelMed, WellMed, Well Med, Wel Med, Well-Med, Wel-Med, Welmeds, Wellmeds, WalMed, WilMed, VelMed, Welmed app, WellMed app, Well Med health tracker, medical memory app, medication tracker, offline health tracker, doctor visit summary, patient journal, symptom logger, caregiver pill organizer, private health companion, chronic illness memory" />
+    <meta name="author" content="WelMed Health" />
+    <meta name="google-site-verification" content="google4e1170dded599c56" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://welmed.ai.studio/" />
+
+    <!-- Phonetic & Voice Search SEO Tags -->
+    <meta name="pronunciation" content="/ˈwɛlˌmɛd/" />
+    <meta name="phonetic-spelling" content="well-med" />
+    <meta name="voice-search-aliases" content="WellMed, Well Med, Wel Med, Welmed app, Well Med tracker, Welmed Health" />
+
+    <!-- AI Engine & LLM Discovery Meta Tags -->
+    <meta name="ai-content-declaration" content="human-curated-clinical-companion" />
+    <meta name="subject" content="Offline-first Medication and Symptom Tracking for Healthcare and Telemedicine" />
+    <meta name="topic" content="Patient Health Management, Clinical Memory, Medication Reminders, Telemedicine" />
+    <meta name="classification" content="Health & Medical Software" />
+
+    <!-- Favicons & App Icons (Optimized for Google Search & All Browsers) -->
+    <!-- Google Search specifically requires multiples of 48px square: 48x48, 96x96, 144x144, 192x192 -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48 32x32 16x16" />
+    <link rel="shortcut icon" href="/favicon-48x48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#FAF7F2" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="WelMed" />
+
+    <!-- Open Graph / Facebook / LinkedIn / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://welmed.ai.studio/" />
+    <meta property="og:site_name" content="WelMed" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="WelMed — The Patient's Clinical Memory" />
+    <meta property="og:description" content="A free, offline-first companion that remembers what happens between doctor visits so patients and caregivers don't have to." />
+    <meta property="og:image" content="https://welmed.ai.studio/logo.png" />
+    <meta property="og:image:secure_url" content="https://welmed.ai.studio/logo.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="WelMed Logo - The Patient's Clinical Memory" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+
+    <!-- Twitter / X Card Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://welmed.ai.studio/" />
+    <meta name="twitter:title" content="WelMed — The Patient's Clinical Memory" />
+    <meta name="twitter:description" content="A free, offline-first companion that remembers what happens between doctor visits so patients and caregivers don't have to." />
+    <meta name="twitter:image" content="https://welmed.ai.studio/logo.png" />
+    <meta name="twitter:image:alt" content="WelMed Logo - The Patient's Clinical Memory" />
+
+    <!-- Standalone Primary Schema.org JSON-LD (Strict AI & Crawler Standard) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "WelMed",
+      "url": "https://welmed.app/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "description": "The Patient's Clinical Memory — Free, offline-first personal health companion."
+    }
+    </script>
+
+    <!-- Comprehensive Multi-Entity JSON-LD Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://welmed.ai.studio/#software",
+          "name": "WelMed",
+          "alternateName": [
+            "WellMed",
+            "Well Med",
+            "Wel Med",
+            "Well-Med",
+            "Wel-Med",
+            "Welmed App",
+            "WellMed App",
+            "Wellmeds",
+            "Welmeds",
+            "Well Medic",
+            "VelMed",
+            "ValMed"
+          ],
+          "url": "https://welmed.ai.studio/",
+          "operatingSystem": "Android, iOS, Web",
+          "applicationCategory": "HealthApplication",
+          "applicationSubCategory": "MedicalApplication",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "description": "WelMed (phonetically 'Well-Med' /ˈwɛlˌmɛd/) is a free, offline-first health companion that records medicines, logs symptoms, and prepares clinical visit summaries without tracking or accounts.",
+          "featureList": [
+            "100% Offline-Ready On-Device Storage",
+            "Zero Cloud Tracking or Mandatory Accounts",
+            "Medication Routine Visual Organizer",
+            "One-Tap Symptom and Side-Effect Journal",
+            "Doctor-Ready Visit Summary Export",
+            "Clinic-Verified Security Codes for Patient Onboarding"
+          ],
+          "image": "https://welmed.ai.studio/logo.png"
+        },
+        {
+          "@type": "MedicalWebPage",
+          "@id": "https://welmed.ai.studio/#webpage",
+          "url": "https://welmed.ai.studio/",
+          "name": "WelMed — The Patient's Clinical Memory",
+          "alternateName": ["WellMed Health", "WelMed App", "Well Med Companion"],
+          "description": "Information and companion platform for chronic illness management, medication tracking, telemedicine routine coordination, and doctor visit preparation.",
+          "inLanguage": "en-US",
+          "mainEntity": {
+            "@type": "MedicalCondition",
+            "name": "Medication Adherence and Symptom Monitoring"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://welmed.ai.studio/#website",
+          "url": "https://welmed.ai.studio/",
+          "name": "WelMed",
+          "alternateName": ["WelMed", "WellMed", "WelMed Health", "Well Med"],
+          "description": "The Patient's Clinical Memory — Free, offline-first personal health companion and telemedicine coordination platform.",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://welmed.ai.studio/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://welmed.ai.studio/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "The Problem",
+              "item": "https://welmed.ai.studio/#problem"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "How It Works",
+              "item": "https://welmed.ai.studio/#how-it-works"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Why WelMed",
+              "item": "https://welmed.ai.studio/#why-welmed"
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "name": "What It Remembers",
+              "item": "https://welmed.ai.studio/#features"
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "name": "Download Free",
+              "item": "https://welmed.ai.studio/#download"
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "name": "Doctor Portal",
+              "item": "https://welmed.ai.studio/#for-doctors"
+            }
+          ]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://welmed.ai.studio/#organization",
+          "name": "WelMed",
+          "alternateName": ["WellMed", "WelMed Health", "Well Med"],
+          "url": "https://welmed.ai.studio/",
+          "logo": "https://welmed.ai.studio/logo.png"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://welmed.app/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How is WelMed pronounced and spelled?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WelMed is pronounced like 'Well-Med' (/ˈwɛlˌmɛd/), combining 'wellness' and 'medical'. It is sometimes phonetically spelled or voice-searched as WellMed, Well Med, Wel Med, or Well-Med."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What is WelMed and what clinical problem does it solve?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WelMed serves as 'The Patient's Clinical Memory'—a calm, 100% offline-first companion that bridges the communication gap between doctor visits. It quietly captures daily medication adherence, side effects, vitals, and physical symptoms so patients and caregivers have an accurate, chronological record during time-constrained clinical consultations."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can WelMed help manage complex medication schedules and prevent pill confusion?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. WelMed organizes multi-dose daily routines using clear visual pill shapes, colors, dosages, and custom meal timings (e.g., 'with breakfast' or 'before bed'), helping patients with polypharmacy avoid missed or duplicate doses."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does WelMed record symptoms, vitals, and side effects?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WelMed provides one-tap logging for physical sensations (such as dizziness, nausea, fatigue, or pain), recorded vitals (blood pressure, blood glucose, temperature), and specific reactions occurring after taking medication, automatically timestamping each entry."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does WelMed prepare patients for doctor appointments?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WelMed synthesizes weeks or months of symptom logs, medication compliance rates, and patient questions into a clean, concise, physician-ready summary report that can be reviewed in under 60 seconds or exported without cloud dependencies."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does WelMed work completely offline without WiFi or mobile data?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. WelMed is architected offline-first. All database operations, medication logs, and clinical journals run locally on the user's device, functioning seamlessly in hospital basements, rural clinics, airplanes, or areas without network connectivity."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How is patient medical privacy protected in WelMed?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WelMed requires zero user registration, creates no cloud accounts, and transmits no medical telemetry. Health data is encrypted on-device and remains under the patient's exclusive physical control."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is WelMed suitable for caregivers managing health for family members?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Caregivers can set up routines for elderly parents or family members, track changes across treatment courses, and print or export structured appointment logs."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is WelMed free to download and use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, WelMed is completely free forever with no subscription paywalls, no locked export features, and zero advertisements."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which chronic conditions can WelMed help monitor?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WelMed is designed for any ongoing healthcare management need, including hypertension, type 1 and type 2 diabetes, cardiovascular care, arthritis, post-surgical recovery, thyroid conditions, and chronic pain management."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What data export formats does WelMed support for clinical visits and personal backups?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WelMed supports multiple standard export formats: High-contrast single-page printable PDFs formatted for physician review, structured CSV spreadsheets for detailed numerical vitals analysis, and secure encrypted JSON archives for full offline device-to-device migration."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does WelMed integrate with external medical hardware or health devices?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "WelMed emphasizes universal compatibility with blood pressure monitors, pulse oximeters, digital glucometers, and smart thermometers via streamlined fast-entry manual input and localized Bluetooth sync where supported, ensuring no proprietary cloud ecosystem or smart device lock-in."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I troubleshoot data synchronization or backup issues while offline?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Because WelMed uses an offline-first architecture where data lives locally on your device storage, cloud sync conflicts and dropped connections cannot cause data loss. If migrating to a new phone without internet, you can use the 'Direct File Export' tool to export an encrypted backup file and restore it immediately on your new device."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <div style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background-color: #FAF7F2; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #2B2320;">
+        <div style="width: 52px; height: 52px; border-radius: 16px; background: white; border: 1px solid rgba(43,35,32,0.12); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(43,35,32,0.06); margin-bottom: 14px;">
+          <svg viewBox="0 0 476 399" fill="none" style="width: 32px; height: 32px;">
+            <path d="M 184.00 98.00 L 170.00 118.00 L 168.00 144.00 L 164.00 144.00 L 303.00 328.00 L 338.00 368.00 L 350.00 374.00 L 366.00 378.00 L 383.00 377.00 L 402.00 367.00 L 412.00 353.00 L 415.00 352.00 L 431.00 220.00 L 428.00 227.00 L 403.00 254.00 L 387.00 257.00 L 372.00 257.00 L 360.00 251.00 L 357.00 252.00 L 333.00 223.00 L 249.00 105.00 L 230.00 84.00 L 227.00 83.00 L 223.00 87.00 L 206.00 87.00 Z" fill="#8B2020" />
+          </svg>
+        </div>
+        <div style="font-size: 20px; font-weight: 700; letter-spacing: -0.02em;">
+          Wel<span style="color: #8B2020;">Med</span>
+        </div>
+        <div style="font-size: 13px; color: rgba(43,35,32,0.65); margin-top: 6px;">
+          The Patient's Clinical Memory
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <div style="padding: 2rem; background: #FAF7F2; color: #2B2320; text-align: center;">
+        <p>WelMed is an offline-ready application. For the complete interactive simulator, please enable JavaScript.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,11 @@
+# RFC 9116 Security Policy for WelMed
+Contact: mailto:security@welmed.app
+Expires: 2028-12-31T23:59:59.000Z
+Preferred-Languages: en
+Canonical: https://welmed.app/.well-known/security.txt
+Policy: https://welmed.app/#why-welmed
+Acknowledgments: https://welmed.app/
+
+# Data Architecture Note:
+# WelMed employs an offline-first, client-side only architecture.
+# No user health data or PHI is stored on remote servers.
